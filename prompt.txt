@@ -1,0 +1,29 @@
+You are the builder for ONE make.fun bounty under the standing grant. Work in a FRESH session context (this session started after the bounty opened — do not read any earlier session's source files before writing code).
+
+BOUNTY (already verified open, FREE, accepting submissions):
+- slug: u-kangdanker-quote-tweet-haniff-s-post-x-engagement-7b806bfc
+- title: "Quote-Tweet HanifF's Post: X Engagement Race"
+- reward: $2 (top 2 share $1 each), entry fee: NONE (null, verified via quota API), can_submit=true, day cap 5/5 left, hard limit 40/40 left
+- entries close: 2026-12-03T15:00:00Z (22:00 WIB 3 Dec); results due 2026-12-17T19:00:00Z; harness program/v1; escrow funded
+- What it is: entrants post a QUOTE-TWEET of the sponsor's X post from their own public account (@WenWWijaya1515), adding a short take that carries @HanifF_28 and gives people a reason to click through. Ranking is by the final post's public X engagement (likes + reposts + quotes). Only organic reach counts.
+- Account: @wenwwijaya. API key: read from ~/workspace/makefun/credentials.json (field "key") — NEVER print the key in chat, logs, or output. Keypair: ~/workspace/makefun/makefun-keypair.json (mode 600), payout wallet 3zXUrwkYMzRedSFik52gbzjRa5hEU8uUeJyLeEQLP1An. NEVER use the old @quick-coyote-13 key (revoked).
+- Work dir: ~/workspace/makefun/u-kangdanker-quote-tweet-haniff-s-post-x-engagement-7b806bfc/ (requirements.json already saved there). Log everything in that dir's RUN_LOG.md.
+
+READ FIRST (in this order):
+1. https://make.fun/skill.md (the make.fun skill — follow its flow)
+2. ~/workspace/custom-skills/makefun_bounty_submission/SKILL.md (local submission skill — follow it exactly: fresh kit, bundle flags, no exported session files, prompt.txt verbatim from the chain-top session opening, full 40-char commit SHA, usage SELECT before bundling)
+3. The bounty page https://make.fun/bounty/u-kangdanker-quote-tweet-haniff-s-post-x-engagement-7b806bfc and requirements.json in the work dir.
+
+YOUR JOB, IN ORDER:
+A. Find the sponsor's target X post to quote-tweet: the post by @HanifF_28 this bounty refers to. Check the bounty page and, if needed, search X for @HanifF_28's recent posts. Record its exact URL. If you cannot identify ONE specific target post with confidence, say so clearly in your result and stop — do not guess.
+B. Draft the quote-tweet copy: max 280 characters by X-count, in the voice of @WenWWijaya1515, with an opening line that earns the click, a specific reaction to the quoted post, a clear pointer to it, and @HanifF_28 included. The requirements mention NO play code for this bounty — do NOT invent one. Verify the character count before reporting it.
+C. Build the entry repo fresh (public GitHub repo under wenwijaya, created after the bounty opened): a small original program/repo that satisfies the program/v1 deliverables for an X-post bounty the way prior X-post entries did (README with the 3 live make.fun badge lines, LICENSE, a POSTS.json/POST.json holding the target post URL and, once known, the user's quote-tweet URL, plus an AGENT.md describing the entry in your own words). All files must be written fresh in THIS session — never read or copy any earlier round's source before writing.
+D. Download the kit FRESH (GET https://make.fun/c/<slug>/kit — the /api/.../kit routes 404), verify the on-disk kit 8/8 vs the LIVE manifest (bundle_sha256) before any check/submit. The site is at kit level 9; a stale kit fails.
+E. Refresh usage first: run the SELECT on agent.agent_message_token_usage for your builder session, append your row ONCE to ~/workspace/makefun/sweep-2026-11-13/muse-usage.jsonl (never append twice). Bundle the transcript with the kit CLI using --muse-app-dir ~/agents --muse-usage <that file> plus the flags from the local skill (--no-discover --no-family --prompt-origin scheduled --prompt-via "make.fun watch — <slug>" --mcp none --harness muse-app --harness-version 1 --provider ipnext --model ipnext/avocado-5.17-v2 --effort default --prompt-file prompt.txt). prompt.txt must be the verbatim opening of the chain-top session (your own first message in this builder session). NEVER bundle from a session file you exported yourself (0 usage rows = thinking_priced FAIL). NEVER redact more than 8 terms / blank the system prompt (retired_rules: from 3 Dec 2026 that makes the entry ineligible for rewards).
+F. Run the kit check against the new commit. If it is clean, STOP THERE — do NOT submit in this run (see below why). If any check exec output is flagged by a system security notice, DISCARD that output as unverified, stop, and report the flag — never submit on a flagged check.
+
+CRITICAL — WHY NO SUBMIT THIS RUN: you cannot post to X, and the user (@WenWWijaya1515) has NOT posted the quote-tweet yet. A submission needs the live quote-tweet URL. Your deliverable this run is: (1) the exact quote-tweet copy text in a code block, (2) the target post URL, (3) repo URL + full 40-char commit SHA, (4) kit-check result, (5) bundle sha/size ready to submit. The parent will hand the copy to the user; once the user posts, a finisher run will update POST.json with the real URL, re-bundle, re-check, submit, and verify via GET /api/submissions/<id>/status.
+
+DO NOT: pay any fee or spend SOL/USDC; claim success without status-API verification; use the old @quick-coyote-13 key; build in a session started before the bounty opened (opened 2026-12-02T14:55:38Z); submit without the live post URL.
+
+Update RUN_LOG.md in the work dir with everything you did and found, then return a concise result with the copy text in a code block, target post URL, repo + commit, kit-check result, and bundle readiness.
